@@ -186,7 +186,12 @@ export default function ChatBot() {
             <div className="chat-header">
               <div style={{ display: 'flex', alignItems: 'center' }}>
                 <img src={botImage} alt="Bot Icon" loading="lazy" />
-                <h3>Asistente Virtual</h3>
+                <div>
+                  <h3>Asistente Virtual</h3>
+                  <div className={`chat-status ${isConfigured ? '' : 'off'}`}>
+                    {isConfigured ? 'En línea' : 'Sin configurar'}
+                  </div>
+                </div>
               </div>
               <div className="header-actions">
                 <button className="close-button" onClick={openConfig} title="Configuración">⚙</button>
@@ -242,7 +247,9 @@ export default function ChatBot() {
               {isLoading && (
                 <div className="chat-message bot">
                   <img src={botImage} alt="Bot Icon" loading="lazy" />
-                  <div className="chat-bubble loading"></div>
+                  <div className="chat-bubble loading">
+                    <span></span><span></span><span></span>
+                  </div>
                 </div>
               )}
               <div ref={messagesEndRef} />
@@ -255,7 +262,17 @@ export default function ChatBot() {
                 onKeyPress={handleKeyPress}
                 placeholder="Escribe un mensaje ..."
               />
-              <button onClick={sendMessage}>Enviar</button>
+              <button
+                onClick={sendMessage}
+                disabled={isLoading || userMessage.trim() === ''}
+                aria-label="Enviar"
+                title="Enviar"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+              </button>
             </div>
             </>
             )}
